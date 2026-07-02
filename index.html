@@ -1,0 +1,1354 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hope Cancer OS Ultimate</title>
+<style>
+    :root {
+      --ink: #243033;
+      --muted: #65736e;
+      --line: #eadfd1;
+      --paper: #fffdf8;
+      --soft: #f7efe5;
+      --cream: #fff6e8;
+      --mint: #dcefe4;
+      --leaf: #49785a;
+      --teal: #4b8582;
+      --rose: #b96873;
+      --gold: #c99543;
+      --blue: #577b9b;
+      --shadow: 0 18px 46px rgba(100, 76, 50, .13);
+      font-family: "Microsoft JhengHei", "Noto Sans TC", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(255, 247, 231, .95) 0%, rgba(235, 247, 238, .92) 45%, rgba(244, 249, 250, .94) 100%),
+        linear-gradient(180deg, #fffaf0 0%, #f5efe4 52%, #eef7ef 100%);
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at top left, rgba(255,255,255,.72), transparent 42%),
+        linear-gradient(90deg, rgba(255,255,255,.5), transparent 32%, rgba(255,255,255,.36));
+      opacity: .9;
+    }
+
+    button, input, textarea, select { font: inherit; }
+    button {
+      border: 1px solid rgba(210, 189, 160, .82);
+      background: rgba(255, 253, 248, .94);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 15px;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+      box-shadow: 0 6px 18px rgba(114, 84, 53, .06);
+    }
+    button:hover { transform: translateY(-1px); border-color: var(--leaf); box-shadow: 0 10px 24px rgba(73,120,90,.12); }
+    button.primary { background: var(--leaf); color: #fff; border-color: var(--leaf); }
+    button.ghost { background: transparent; }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid rgba(210, 189, 160, .86);
+      border-radius: 12px;
+      padding: 12px 13px;
+      color: var(--ink);
+      background: rgba(255,255,255,.92);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.78);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: 3px solid rgba(201,149,67,.2);
+      border-color: var(--gold);
+    }
+    textarea { min-height: 128px; resize: vertical; line-height: 1.72; }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px;
+    }
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      padding: 30px 0 22px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(36px, 6vw, 72px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      color: #253634;
+      text-shadow: 0 2px 0 rgba(255,255,255,.72);
+    }
+    .subtitle {
+      margin: 14px 0 0;
+      max-width: 840px;
+      color: #485a55;
+      line-height: 1.85;
+      font-size: 18px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #385344;
+      background: rgba(255,253,248,.86);
+      border: 1px solid rgba(210,189,160,.8);
+      padding: 9px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: var(--shadow);
+    }
+
+    .notice {
+      border: 1px solid rgba(201,149,67,.36);
+      border-left: 6px solid var(--gold);
+      background: rgba(255, 252, 244, .92);
+      padding: 15px 18px;
+      border-radius: 12px;
+      line-height: 1.75;
+      color: #4a514d;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(127,94,55,.08);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 4px 0 18px;
+      scrollbar-width: thin;
+    }
+    .tabs button {
+      min-width: max-content;
+      background: rgba(255,253,248,.82);
+      color: #3f514b;
+    }
+    .tabs button.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+      box-shadow: 0 12px 30px rgba(75,133,130,.22);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .panel {
+      background: rgba(255, 253, 248, .9);
+      border: 1px solid rgba(234, 223, 209, .92);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .span-3 { grid-column: span 3; }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .panel h2, .panel h3 {
+      margin: 0 0 12px;
+      line-height: 1.28;
+      letter-spacing: 0;
+      color: #263a35;
+    }
+    .panel h2 { font-size: 25px; }
+    .panel h3 { font-size: 18px; }
+    .muted { color: var(--muted); line-height: 1.75; }
+    .big-line {
+      font-size: clamp(25px, 3.4vw, 42px);
+      line-height: 1.42;
+      color: #2b4a39;
+      margin: 8px 0 18px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    #dashboardQuote {
+      padding: 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,246,232,.94), rgba(226,241,231,.94));
+      border: 1px solid rgba(210,189,160,.7);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 14px 34px rgba(73,120,90,.12);
+    }
+
+    .daily-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .daily-item {
+      border: 1px solid rgba(234, 223, 209, .92);
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(255,255,255,.82);
+      min-height: 90px;
+      line-height: 1.65;
+    }
+    .daily-item b { display: block; color: var(--teal); margin-bottom: 6px; }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .score {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.86);
+      border: 1px solid var(--line);
+    }
+    .score label {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: #40505b;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    input[type="range"] { padding: 0; accent-color: var(--leaf); }
+
+    .os-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .os-card {
+      border: 1px solid rgba(234, 223, 209, .92);
+      background: rgba(255,255,255,.84);
+      border-radius: 14px;
+      padding: 15px;
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .os-card strong { color: #284b39; }
+    .os-card small { color: var(--muted); line-height: 1.62; }
+
+    .analysis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .analysis section {
+      border: 1px solid rgba(234, 223, 209, .92);
+      background: rgba(255,255,255,.86);
+      border-radius: 14px;
+      padding: 15px;
+      line-height: 1.7;
+      min-height: 176px;
+    }
+    .analysis h3 { color: var(--rose); margin-bottom: 8px; font-size: 17px; }
+
+    .library-tools {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .8fr auto;
+      gap: 11px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+    .entry {
+      border: 1px solid rgba(234, 223, 209, .92);
+      border-radius: 14px;
+      background: rgba(255,255,255,.86);
+      padding: 15px;
+      margin-bottom: 11px;
+      line-height: 1.7;
+    }
+    .entry h3 {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--teal);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+    .entry dl {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 6px 10px;
+      margin: 0;
+    }
+    .entry dt { color: var(--muted); }
+    .entry dd { margin: 0; }
+
+    .chart-wrap {
+      min-height: 330px;
+      height: 42vh;
+      max-height: 460px;
+    }
+    canvas { width: 100%; height: 100%; display: block; }
+
+    .hidden { display: none; }
+    .footer {
+      color: #53615b;
+      padding: 24px 0 8px;
+      line-height: 1.7;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      header { grid-template-columns: 1fr; }
+      .span-3, .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; }
+      .os-grid, .analysis { grid-template-columns: repeat(2, 1fr); }
+      .library-tools { grid-template-columns: 1fr 1fr; }
+      .score-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .shell { padding: 18px 14px; }
+      header { padding-top: 18px; }
+      .daily-list, .os-grid, .analysis, .score-grid, .library-tools { grid-template-columns: 1fr; }
+      .analysis section { min-height: auto; }
+      .big-line { font-size: 24px; }
+      .panel { padding: 17px; border-radius: 14px; }
+      button { width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <h1>Hope Cancer OS</h1>
+        <p class="subtitle">癌友希望作業系統 Ultimate Edition：教育、陪伴、健康促進與生活品質提升工具，協助癌友、家屬與照顧者每天多一點希望、理解、勇氣與安全感。</p>
+      </div>
+      <div class="badge" id="todayBadge">今日</div>
+    </header>
+
+    <div class="notice">
+      本系統不診斷、不治療癌症、不保證治癒，也不取代醫師。任何症狀、營養補充、運動、藥物或治療調整，請先與您的醫療團隊討論；若出現急性惡化或危險警訊，請立即聯絡醫療團隊或緊急服務。
+    </div>
+
+    <nav class="tabs" aria-label="Hope Cancer OS navigation">
+      <button class="active" data-tab="home">首頁</button>
+      <button data-tab="coach">希望陪伴</button>
+      <button data-tab="systems">20大Hope OS</button>
+      <button data-tab="dashboard">Hope Dashboard</button>
+      <button data-tab="library">金句資料庫</button>
+      <button data-tab="visuals">視覺化</button>
+    </nav>
+
+    <section id="home" class="tab-page">
+      <div class="grid">
+        <div class="panel span-7">
+          <h2>今日希望</h2>
+          <div class="big-line" id="hopeLine"></div>
+          <div class="daily-list" id="dailyList"></div>
+        </div>
+        <div class="panel span-5">
+          <h2>今日任務</h2>
+          <p class="muted" id="dailyTask"></p>
+          <h3>今日反思</h3>
+          <p class="muted" id="dailyReflection"></p>
+          <button class="primary" id="newDaily">換一組今日陪伴</button>
+        </div>
+        <div class="panel span-12">
+          <h2>每日希望陪伴</h2>
+          <div class="daily-list" id="dailyQuestions"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coach" class="tab-page hidden">
+      <div class="panel">
+        <h2>365句抗癌希望安全感陪伴</h2>
+        <p class="muted">不需要 API token，也不連線雲端。輸入此刻最真實的一句話，系統會從365句抗癌希望安全感金句中，給你一段口語、體貼、能安定今天的陪伴。</p>
+        <textarea id="painInput" placeholder="例如：我很害怕檢查結果，也擔心自己撐不住。"></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+          <button class="primary" id="analyzeBtn">產生希望陪伴</button>
+          <button id="exampleBtn">放入範例</button>
+        </div>
+        <div class="analysis" id="analysisOut"></div>
+      </div>
+    </section>
+
+    <section id="systems" class="tab-page hidden">
+      <div class="panel">
+        <h2>20大Hope OS</h2>
+        <div class="os-grid" id="osGrid"></div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="tab-page hidden">
+      <div class="grid">
+        <div class="panel span-12">
+          <h2>Hope Dashboard 金句儀表板</h2>
+          <p class="muted">001-360 抗癌希望、平安、安全感金句。每天固定一則，也可以搜尋、跳號、瀏覽。</p>
+          <div class="big-line" id="dashboardQuote"></div>
+          <div class="library-tools">
+            <div><label>搜尋金句<input id="dashboardSearch" placeholder="希望、平安、身體、修復、愛..."></label></div>
+            <div><label>跳至編號<input id="dashboardNumber" type="number" min="1" max="360" value="1"></label></div>
+            <button class="primary" id="dashboardJump">固定顯示</button>
+            <button id="dashboardToday">回到今日</button>
+          </div>
+          <div id="dashboardStats" class="muted"></div>
+          <div id="dashboardList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="library" class="tab-page hidden">
+      <div class="panel">
+        <h2>內建金句與策略資料庫</h2>
+        <div class="library-tools">
+          <div><label>搜尋<input id="searchBox" placeholder="希望、睡眠、家人、疼痛、感恩..."></label></div>
+          <div><label>資料庫<select id="libraryType"></select></label></div>
+          <div><label>跳至編號<input id="entryNumber" type="number" min="1" max="1000" value="1"></label></div>
+          <button class="primary" id="jumpBtn">固定輸出</button>
+        </div>
+        <div id="libraryStats" class="muted"></div>
+        <div id="libraryList"></div>
+      </div>
+    </section>
+
+    <section id="visuals" class="tab-page hidden">
+      <div class="grid">
+        <div class="panel span-6">
+          <h2>幸福曲線</h2>
+          <div class="chart-wrap"><canvas id="lineChart"></canvas></div>
+        </div>
+        <div class="panel span-6">
+          <h2>疼痛與活動紀錄</h2>
+          <div class="chart-wrap"><canvas id="barChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Hope Cancer OS 是陪伴與教育工具。真正的醫療決策，請與您的腫瘤科、護理、營養、復健、心理與緩和醫療團隊共同討論。</div>
+  </main>
+
+  <script>
+    const themes = [
+      "希望", "安全感", "信心", "勇氣", "身體修復", "神經系統", "情緒恢復", "睡眠恢復", "營養支持", "運動恢復",
+      "呼吸放鬆", "疼痛面對", "治療陪伴", "家庭支持", "信仰盼望", "人生意義", "幸福能力", "感恩", "每日祝福", "Life Hope"
+    ];
+
+    const coreActions = [
+      "做三分鐘緩慢呼吸", "喝一杯水", "記下三件感恩", "散步十分鐘", "傳訊息給一位支持你的人",
+      "準備明天要問醫療團隊的問題", "聽一首讓心安定的音樂", "把今天最擔心的事寫下來", "安排一段安靜休息", "吃一份容易入口的蛋白質"
+    ];
+
+    const emotionWords = [
+      { keys: ["怕", "恐懼", "害怕", "擔心", "焦慮"], name: "恐懼與焦慮", need: "需要安全感、清楚資訊與有人一起面對。" },
+      { keys: ["痛", "疼", "不舒服"], name: "疼痛與身體壓力", need: "需要症狀被看見、疼痛紀錄與醫療團隊協助。" },
+      { keys: ["累", "疲倦", "沒力", "虛弱"], name: "疲憊與能量下降", need: "需要休息節奏、營養支持與活動量調整。" },
+      { keys: ["孤單", "沒人", "寂寞"], name: "孤單與支持不足", need: "需要被陪伴、被傾聽與具體支持。" },
+      { keys: ["睡不著", "失眠", "睡眠"], name: "睡眠不安", need: "需要睡前安全感、規律作息與症狀評估。" }
+    ];
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function dayIndex() {
+      const start = new Date("2026-01-01T00:00:00");
+      const now = new Date();
+      return Math.floor((now - start) / 86400000);
+    }
+    function pick(arr, offset = 0) { return arr[(dayIndex() + offset) % arr.length]; }
+    function esc(text) {
+      return String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function makeWisdom(i) {
+      const theme = themes[(i - 1) % themes.length];
+      const action = coreActions[(i - 1) % coreActions.length];
+      return {
+        id: i,
+        title: `${pad(Math.ceil(i / 50))}-${pad(((i - 1) % 50) + 1)} ${theme}智慧`,
+        wisdom: `今天先把生命交還給一個小小可完成的步驟，${theme}會在行動裡慢慢長出來。`,
+        plain: `不用一次解決所有事，先完成一件安全、溫柔、可行的小事。`,
+        english: `Hope grows when one safe step becomes possible today.`,
+        blessing: `願你今天被溫柔托住，在不確定中仍有一點安定。`,
+        action,
+        reflection: `此刻我最需要哪一種${theme}？我願意先做哪一個小步驟？`,
+        family: `家屬可以先聽完對方的感受，再問：「今天我做哪一件事會讓你比較安心？」`
+      };
+    }
+
+    const goldenOpeners = [
+      "你先不用急著勇敢，先讓自己被好好抱住。",
+      "今天真的很不容易，但你沒有一個人面對。",
+      "害怕不是退步，是身體和心都太努力了。",
+      "先不要責怪自己，能說出來就已經是在求生。",
+      "你可以慢慢來，治療是一段路，不是一場表演。",
+      "此刻最重要的不是完美，而是讓自己安全一點。",
+      "如果今天只能做到一點點，那一點點也值得被珍惜。",
+      "你不需要把所有答案一次找齊，先把今天過穩。",
+      "你的脆弱不是麻煩，它是在提醒大家需要更溫柔。",
+      "在不確定裡還願意照顧自己，這就是很深的勇氣。"
+    ];
+    const goldenHopes = [
+      "希望不是保證沒風浪，而是知道風浪來時有人陪你抓住船邊。",
+      "真正的希望，是今天還有一件小事能讓你比較安心。",
+      "抗癌路上最珍貴的力量，是你願意一次只走今天這一步。",
+      "身體在治療，心也需要被治療般地溫柔對待。",
+      "你不是病歷上的數字，你是正在努力生活的人。",
+      "每一次回到呼吸，都是把自己從恐懼裡牽回來。",
+      "有些日子只要撐過去，就是非常了不起的勝利。",
+      "請把力量留給真正重要的事：休息、吃一點、問問題、接受幫忙。",
+      "你可以害怕，也可以同時保有一點點希望，兩者並不衝突。",
+      "今天不用證明你很強，今天只要讓自己少受一點苦。"
+    ];
+    const goldenActions = [
+      "現在先喝幾口水，讓身體知道你還在照顧它。",
+      "把最擔心的一句話寫下來，旁邊寫：這件事我會和醫療團隊討論。",
+      "做三輪慢慢吐氣，吐氣比吸氣長一點就好。",
+      "傳一句話給家人：我今天需要你陪我一下，不用給建議。",
+      "把明天要問醫師或護理師的問題先記在手機裡。",
+      "如果累了，就把休息當成今天的治療支持，不要內疚。",
+      "吃一點容易入口的食物，能吃多少就先算多少。",
+      "把今天已經做到的一件事說出來，讓自己被自己看見。",
+      "把燈光調柔一點，讓神經系統知道現在可以慢下來。",
+      "選一首安心的歌，陪自己度過這十分鐘。"
+    ];
+    const goldenFamily = [
+      "家屬最好的幫忙，常常是先聽、先抱、先在，不急著講道理。",
+      "請家人問你：現在要陪伴、要安靜、還是要一起整理問題？",
+      "照顧者也要休息，愛不是把自己耗光，而是一起撐得久一點。",
+      "家人可以幫忙記錄症狀與問題，讓你少背一點壓力。",
+      "如果彼此都很害怕，可以先承認害怕，再一起做一件小事。"
+    ];
+
+    function makeGoldenQuote(i) {
+      const opener = goldenOpeners[(i - 1) % goldenOpeners.length];
+      const hope = goldenHopes[Math.floor((i - 1) / goldenOpeners.length) % goldenHopes.length];
+      const action = goldenActions[(i * 3 - 1) % goldenActions.length];
+      const family = goldenFamily[(i * 2 - 1) % goldenFamily.length];
+      const theme = themes[(i + 7) % themes.length];
+      return {
+        id: i,
+        title: `抗癌希望安全感金句 ${i}`,
+        wisdom: `${opener}${hope}`,
+        plain: `你不用今天就變得很有力量，你只需要讓自己比剛剛安全一點、穩一點。`,
+        english: `One gentle step today is still real hope.`,
+        blessing: `願你今天被理解、被支持，也被提醒：你不是孤單地走這條路。`,
+        action,
+        reflection: `此刻我最需要的${theme}是什麼？我可以允許誰來幫我一點點？`,
+        family
+      };
+    }
+
+    function makeStrategy(i) {
+      const theme = themes[(i + 3) % themes.length];
+      const action = coreActions[(i + 2) % coreActions.length];
+      return {
+        id: i,
+        title: `${theme}生活策略 ${i}`,
+        wisdom: `把${theme}拆成環境、身體、情緒與支持四個面向來照顧。`,
+        plain: `先選一個最容易改變的地方，例如房間光線、喝水、呼吸、或找人陪。`,
+        english: `Care improves when support is simple, repeated, and visible.`,
+        blessing: `願你的生活節奏，慢慢成為身體可以依靠的岸。`,
+        action,
+        reflection: `今天哪一個生活因素最影響我的${theme}？`,
+        family: `家屬可協助建立固定作息，但避免用責備推動改變。`
+      };
+    }
+
+    function makeFamily(i) {
+      const focus = ["傾聽", "鼓勵", "實際協助", "陪診", "照顧者休息", "情緒界線", "家庭溝通", "共同決策"][(i - 1) % 8];
+      return {
+        id: i,
+        title: `家屬陪伴策略 ${i}: ${focus}`,
+        wisdom: `好的陪伴不是把痛苦拿走，而是讓對方知道痛苦中仍有人同在。`,
+        plain: `少一點急著建議，多一點確認感受與具體幫忙。`,
+        english: `Presence often heals fear before words can explain it.`,
+        blessing: `願照顧者也被照顧，願愛不是耗盡，而是彼此支持。`,
+        action: `今天用一句話確認對方：「我在，現在你最需要我怎麼陪？」`,
+        reflection: `我是在陪伴，還是在用焦慮催促對方？`,
+        family: `照顧者每天也要安排自己的吃飯、睡眠、休息與求助。`
+      };
+    }
+
+    function makeReflection(i) {
+      const stems = ["今天什麼讓我微笑", "今天完成了什麼", "今天身體想告訴我什麼", "今天我學到什麼", "今天最值得珍惜的是誰", "今天哪裡比昨天安定一點"];
+      const stem = stems[(i - 1) % stems.length];
+      return {
+        id: i,
+        title: `反思問題 ${i}`,
+        wisdom: `${stem}？`,
+        plain: `用一兩句話回答就好，重點不是漂亮，而是真實。`,
+        english: `A gentle question can return the mind to what is still alive.`,
+        blessing: `願你在回望今天時，看見自己已經很努力。`,
+        action: `寫下答案，並圈出一個讓你感到溫暖的字。`,
+        reflection: `${stem}，以及它提醒我什麼？`,
+        family: `家屬可以分享自己的答案，讓反思變成安全對話。`
+      };
+    }
+
+    function makeTask(i) {
+      const action = coreActions[(i - 1) % coreActions.length];
+      return {
+        id: i,
+        title: `每日任務 ${i}`,
+        wisdom: `今天的任務是：${action}。`,
+        plain: `只要做到最低可行版本就算完成。`,
+        english: `Small care is still real care.`,
+        blessing: `願這個小任務為今天帶來一點秩序與力量。`,
+        action,
+        reflection: `完成後，我的身體或心情有一點不同嗎？`,
+        family: `家屬可陪同完成，但讓癌友保有選擇權與節奏。`
+      };
+    }
+
+    const libraries = {
+      golden: { label: "365句抗癌希望安全感金句", make: makeGoldenQuote, count: 365 },
+      wisdom: { label: "1000句希望智慧", make: makeWisdom },
+      strategy: { label: "1000個生活策略", make: makeStrategy },
+      family: { label: "1000個家屬陪伴策略", make: makeFamily },
+      reflection: { label: "1000個反思問題", make: makeReflection },
+      task: { label: "1000個每日任務", make: makeTask }
+    };
+    for (const key of Object.keys(libraries)) {
+      const count = libraries[key].count || 1000;
+      libraries[key].items = Array.from({ length: count }, (_, idx) => libraries[key].make(idx + 1));
+    }
+
+    const dashboardQuotes = `
+001 今天還在，就是今天的希望。
+002 你的價值，從來不由疾病決定。
+003 每一次呼吸，都是生命仍在努力。
+004 身體比你想像中更願意修復自己。
+005 今天不用完美，只要比昨天多一點希望。
+006 癌症是人生的一部分，不是人生的全部。
+007 每一個黎明，都代表新的可能。
+008 不要把今天交給昨天的恐懼。
+009 希望不是保證，而是每天願意繼續前進。
+010 真正的勇敢，是害怕仍願意走下去。
+011 每一天活著，都是一份珍貴的禮物。
+012 身體正在做你看不見的努力。
+013 修復常常是安靜發生的。
+014 不要因今天的不舒服，否定明天的可能。
+015 相信身體，也給自己一點時間。
+016 今天照顧好自己，就是最重要的任務。
+017 每一次休息，都在幫助身體恢復。
+018 每一次睡眠，都是身體修復的開始。
+019 每一次微笑，都能讓今天多一點力量。
+020 今天先照顧好今天，不急著擔心未來。
+021 希望，是每天累積出來的。
+022 信心，是每天選擇相信而形成的。
+023 身體不是敵人，它一直站在你這邊。
+024 你的細胞每天都在努力活下去。
+025 生命的力量，比疾病更深。
+026 每一餐營養，都是送給細胞的禮物。
+027 每一次運動，都是向健康靠近一步。
+028 每一次深呼吸，都在告訴身體：「現在很安全。」
+029 平安，不是沒有風浪，而是心仍有方向。
+030 今天還有愛，就還有希望。
+031 平安，不是知道未來，而是相信今天。
+032 不需要一次走完整條路，只要走好今天這一步。
+033 今天的力量，足夠今天使用。
+034 把不能控制的交出去，把能做到的做好。
+035 焦慮來自想控制未知，平安來自專注現在。
+036 今天先好好吃飯，好好睡覺，好好呼吸。
+037 生命是一天天走出來的，不是一天天擔心出來的。
+038 不要讓還沒發生的事，偷走今天的平安。
+039 心安，身體比較有力量修復。
+040 每一次放鬆，都是送給免疫系統的一份禮物。
+041 不需要一直堅強，可以安心接受陪伴。
+042 真正的力量，不是逞強，而是願意相信。
+043 今天流淚，不代表明天沒有希望。
+044 身體累了，就讓自己休息，不需要自責。
+045 每一個安靜的片刻，都在滋養生命。
+046 你的生命，比你的疾病更大。
+047 今天還能感受陽光，就是值得感恩的一天。
+048 把注意力放在還擁有的，而不是失去的。
+049 不要和昨天比較，只和今天的自己比較。
+050 每一點進步，都值得慶祝。
+051 每一次檢查，都是了解身體，不是宣判人生。
+052 數字只是資訊，不是你的全部。
+053 報告是現在的狀態，不是永遠的結局。
+054 身體每天都在改變，今天不是永遠。
+055 希望常常誕生在最困難的時刻。
+056 不要低估身體每天修復的能力。
+057 不要低估愛帶來的力量。
+058 不要低估陪伴帶來的溫暖。
+059 今天有人關心你，就是生命最珍貴的禮物。
+060 願你的心，每一天都比昨天多一點平安。
+061 今天的你，比昨天更勇敢。
+062 每一次站起來，都是一次勝利。
+063 不要因為走得慢，就懷疑自己沒有前進。
+064 身體需要時間，請給自己耐心。
+065 今天願意照顧自己，就是最大的勇氣。
+066 相信每一個細胞，都在努力完成自己的工作。
+067 希望不是等待奇蹟，而是每天創造奇蹟的機會。
+068 今天的一小步，就是未來的一大步。
+069 你的生命，比疾病更有力量。
+070 不要讓恐懼替你定義未來。
+071 真正的信心，是在未知中仍願意相信。
+072 今天先做好今天能做的事。
+073 每一次營養補充，都是支持身體修復。
+074 每一次好好睡覺，都是送給細胞最好的禮物。
+075 每一次散步，都在告訴身體：「我們一起努力。」
+076 每一次深呼吸，都在降低身體的壓力。
+077 每一次放鬆，都讓修復更容易發生。
+078 身體不是放棄你，而是在努力保護你。
+079 相信修復，比害怕疾病更有力量。
+080 今天的希望，就是明天的動力。
+081 不需要證明自己，只需要善待自己。
+082 今天願意笑一笑，就是對生命最大的鼓勵。
+083 每一次感恩，都讓心更有力量。
+084 每一次相信，都讓未來多一分可能。
+085 生命的韌性，常常超過自己的想像。
+086 身體每天都在重新開始。
+087 今天的陽光，是生命送給你的擁抱。
+088 今天的空氣，是生命送給你的禮物。
+089 今天還能愛人，也還能被愛。
+090 今天還能看見希望，就是最大的幸福。
+091 不要急著看終點，先珍惜每一步。
+092 今天照顧好自己，就是照顧未來的自己。
+093 每一天都是新的起點。
+094 每一個清晨，都代表新的機會。
+095 每一次醒來，都是生命再次選擇你。
+096 身體正在默默完成許多你看不見的修復。
+097 相信今天的努力，不會白費。
+098 每一個好習慣，都在累積健康。
+099 每一次選擇健康，都在改變未來。
+100 今天願意活得有盼望，就是送給自己最好的禮物。
+101 真正的力量，不是沒有眼淚，而是流淚後仍願意前進。
+102 願你的心，比昨天更安定。
+103 願你的身體，比昨天更有力量。
+104 願你的睡眠，比昨天更深沉。
+105 願你的笑容，比昨天更多一些。
+106 願你的希望，比昨天更明亮。
+107 願你的信心，比昨天更堅定。
+108 願你的平安，慢慢充滿整個心。
+109 願你的每一天，都充滿新的可能。
+110 願生命的光，一直陪伴著你向前走。
+111 生命真正的奇蹟，常常從不放棄開始。
+112 今天還能感受愛，就是生命最大的恩典。
+113 每一天，都值得重新開始。
+114 每一口呼吸，都代表生命仍在前進。
+115 每一個笑容，都能溫暖自己，也溫暖別人。
+116 不要害怕慢，只要不要停止。
+117 今天的勇敢，正在改變明天。
+118 希望不是看見結果才相信，而是相信後繼續努力。
+119 每一天都可能成為新的轉捩點。
+120 相信生命，比相信恐懼更重要。
+121 你的名字，不是癌症。
+122 你的身份，是一個值得被愛的人。
+123 疾病不能奪走你的價值。
+124 真正珍貴的是生命，不是疾病。
+125 願今天成為充滿恩典的一天。
+126 不要讓害怕佔滿今天的心。
+127 留一點空間，讓希望住進來。
+128 願平安慢慢取代焦慮。
+129 願信心慢慢取代恐懼。
+130 願愛慢慢勝過擔心。
+131 身體每天都在重新平衡。
+132 身體每天都在重新修復。
+133 身體每天都在重新學習。
+134 身體每天都在重新適應。
+135 身體每天都值得你的耐心。
+136 今天對自己溫柔一點。
+137 今天對身體友善一點。
+138 今天對生命感恩一點。
+139 今天對未來相信一點。
+140 今天比昨天更靠近希望。
+141 你不是孤單一個人在走。
+142 有很多人正在為你加油。
+143 有很多人正在為你禱告。
+144 有很多人希望你好起來。
+145 愛，一直都在你身邊。
+146 願每一句鼓勵，都成為你的力量。
+147 願每一份陪伴，都成為你的溫暖。
+148 願每一個微笑，都照亮今天。
+149 願每一次擁抱，都帶來勇氣。
+150 願每一天，都充滿值得期待的事情。
+151 今天還能學習，就是成長。
+152 今天還能感恩，就是富足。
+153 今天還能分享，就是祝福。
+154 今天還能幫助別人，就是價值。
+155 今天還能愛，就是幸福。
+156 不要低估一句鼓勵帶來的力量。
+157 不要低估一餐營養帶來的改變。
+158 不要低估一次散步帶來的進步。
+159 不要低估一次好眠帶來的修復。
+160 不要低估今天的努力。
+161 今天種下健康，未來收穫希望。
+162 今天選擇平安，心就多一分自由。
+163 今天選擇相信，生命就多一分力量。
+164 今天選擇微笑，世界就多一分溫暖。
+165 今天選擇感恩，幸福就悄悄增加。
+166 願你的心，比疾病更強大。
+167 願你的信念，比恐懼更堅定。
+168 願你的希望，比黑夜更明亮。
+169 願你的生命，比困難更有韌性。
+170 願你的未來，比今天更美好。
+171 每一天都是新的禮物。
+172 每一天都是新的恩典。
+173 每一天都是新的開始。
+174 每一天都是新的希望。
+175 每一天都是新的祝福。
+176 生命不是等待風暴過去，而是學會在風雨中相信。
+177 願今天的平安，陪你走過今天。
+178 願今天的希望，帶你迎向明天。
+179 願今天的信心，支持你繼續前進。
+180 願今天的愛，成為你最大的力量。
+181 真正的希望，不是沒有風雨，而是知道風雨不會永遠停留。
+182 願今天成為你重新相信生命的一天。
+183 每一次醒來，都是生命再次給你的機會。
+184 今天的努力，都是未來健康的種子。
+185 每一個細胞，都值得你的耐心等待。
+186 身體正在做你看不見的修復。
+187 有些改變很慢，但從未停止。
+188 修復不是瞬間完成，而是每天累積。
+189 不要因今天的疲憊，否定身體的努力。
+190 今天比昨天更有經驗，也更有智慧。
+191 每一次跌倒，都讓你更懂得珍惜生命。
+192 每一次站起來，都比昨天更勇敢。
+193 生命真正的力量，是跌倒後仍願意前進。
+194 今天願意相信，就是新的開始。
+195 願希望成為你每天醒來的第一個念頭。
+196 願平安成為你每天睡前最後一個感受。
+197 願愛充滿你的心，勝過所有害怕。
+198 願信心陪伴你走過每一個未知。
+199 願生命每天都向光而行。
+200 不要忘記，你比自己想像的更堅強。
+201 每一天都有新的恩典等待你發現。
+202 今天先照顧自己，就是最重要的事。
+203 好好吃飯，是愛自己的開始。
+204 好好睡覺，是修復自己的開始。
+205 好好呼吸，是放鬆自己的開始。
+206 好好感恩，是幸福自己的開始。
+207 好好微笑，是鼓勵自己的開始。
+208 今天願意走一步，就值得為自己鼓掌。
+209 不需要一次做到最好，只要持續變好。
+210 每一點進步，都值得慶祝。
+211 今天的你，不需要和任何人比較。
+212 你只需要比昨天更相信自己。
+213 真正的成功，是沒有放棄今天。
+214 真正的勇敢，是願意接受今天的自己。
+215 真正的平安，是把心安放在希望裡。
+216 真正的幸福，是珍惜現在擁有的一切。
+217 真正的力量，是愛自己，也接受自己。
+218 每一天，都是生命送來的新邀請。
+219 每一天，都是重新選擇希望的機會。
+220 每一天，都是修復自己的禮物。
+221 不要低估今天一個健康選擇的力量。
+222 不要低估今天一句鼓勵自己的話。
+223 不要低估今天一個微笑帶來的改變。
+224 不要低估今天一份感恩帶來的平安。
+225 不要低估今天一次休息帶來的修復。
+226 生命一直在往前，只要你願意同行。
+227 身體一直在努力，只要你願意支持它。
+228 希望一直都在，只要你願意看見它。
+229 愛一直都在，只要你願意接受它。
+230 光一直都在，只要你願意抬頭。
+231 今天不是結束，而是新的開始。
+232 今天不是失去，而是重新學會珍惜。
+233 今天不是絕望，而是重新發現希望。
+234 今天不是放棄，而是重新出發。
+235 今天不是黑夜，而是黎明前的一刻。
+236 每一個明天，都有新的可能。
+237 每一個今天，都值得全心珍惜。
+238 每一次努力，都在改變未來。
+239 每一份耐心，都在累積健康。
+240 每一份信心，都在滋養生命。
+241 願你的眼裡充滿希望。
+242 願你的心裡充滿平安。
+243 願你的生命充滿勇氣。
+244 願你的家庭充滿溫暖。
+245 願你的每一天都有新的感恩。
+246 願你的每一步都有力量。
+247 願你的每一次治療都有平安。
+248 願你的每一次休息都有修復。
+249 願你的每一次醒來都有盼望。
+250 願你的每一天都比昨天更健康。
+251 生命最美的地方，是永遠保留希望。
+252 不要讓今天的恐懼，偷走明天的喜樂。
+253 不要讓昨天的失望，遮住今天的陽光。
+254 願你的心，比困難更大。
+255 願你的愛，比疾病更深。
+256 願你的信念，比環境更堅定。
+257 願你的勇氣，比挑戰更強大。
+258 願你的盼望，比黑夜更明亮。
+259 每一天活著，都值得感恩。
+260 每一天努力，都值得尊敬。
+261 每一天相信，都值得驕傲。
+262 每一天堅持，都正在創造新的故事。
+263 每一天微笑，都讓生命更加美麗。
+264 今天，請相信自己一次。
+265 今天，請擁抱自己一次。
+266 今天，請鼓勵自己一次。
+267 今天，請感謝自己一次。
+268 今天，請好好愛自己一次。
+269 今天，你已經做得很好了。
+270 今天，你值得所有美好的祝福。
+271 今天的你，不需要完美，只需要願意前進。
+272 每一天都是生命送來的新開始。
+273 每一次呼吸，都在提醒你生命仍充滿希望。
+274 身體一直沒有放棄你，也請不要放棄自己。
+275 相信今天的努力，會成為明天的祝福。
+276 希望不是等待，而是每天做出健康的選擇。
+277 每一個健康的決定，都在幫助未來的自己。
+278 每一次補充營養，都是對細胞的一份支持。
+279 每一次休息，都是身體重新充電。
+280 每一次睡眠，都是生命默默修復的時刻。
+281 不要急著看到結果，先相信過程。
+282 真正的改變，常常是在看不見的地方開始。
+283 今天的堅持，就是明天的力量。
+284 今天的信心，就是未來的方向。
+285 今天的感恩，就是幸福的開始。
+286 每一個平安的念頭，都在減少心中的恐懼。
+287 每一次深呼吸，都在告訴身體：「一切都會慢慢變好。」
+288 心安了，身體更容易修復。
+289 放下過度擔心，讓身體專心恢復。
+290 給身體一點時間，也給自己一點耐心。
+291 不要和疾病對抗，和身體一起合作。
+292 身體一直想活下去，它需要你的支持。
+293 每一個細胞，都希望你活得更健康。
+294 每一個器官，都期待你的照顧。
+295 每一天都是修復生命的新機會。
+296 今天的一小步，就是健康的一大步。
+297 每一次治療，都代表還有希望。
+298 每一次努力，都沒有白費。
+299 每一次相信，都在增加勇氣。
+300 每一次感恩，都讓生命更有力量。
+301 你不是一個人在走這條路。
+302 有人關心你，有人祝福你，有人陪伴你。
+303 願每一天都有人為你加油。
+304 願每一天都有人給你力量。
+305 願每一天都有人陪你微笑。
+306 愛，是最好的陪伴。
+307 希望，是最好的禮物。
+308 平安，是最好的力量。
+309 信心，是最好的良藥。
+310 感恩，是最好的陽光。
+311 願你的心，比昨天更平靜。
+312 願你的身體，比昨天更有活力。
+313 願你的睡眠，比昨天更安穩。
+314 願你的胃口，比昨天更好。
+315 願你的精神，比昨天更充足。
+316 願你的笑容，比昨天更多。
+317 願你的勇氣，比昨天更大。
+318 願你的希望，比昨天更亮。
+319 願你的生命，比昨天更豐盛。
+320 願你的明天，比今天更美好。
+321 永遠不要讓疾病定義你的人生。
+322 你的故事，比疾病更精彩。
+323 你的夢想，仍然值得期待。
+324 你的生命，仍然充滿價值。
+325 你的存在，就是一份祝福。
+326 不要低估生命的韌性。
+327 不要低估身體的智慧。
+328 不要低估愛的力量。
+329 不要低估信念的力量。
+330 不要低估希望帶來的改變。
+331 今天，願你充滿平安。
+332 今天，願你充滿喜樂。
+333 今天，願你充滿勇氣。
+334 今天，願你充滿信心。
+335 今天，願你充滿盼望。
+336 今天，願你充滿力量。
+337 今天，願你充滿恩典。
+338 今天，願你充滿感恩。
+339 今天，願你充滿愛。
+340 今天，願你充滿健康的期待。
+341 願生命一步一步恢復你的力量。
+342 願平安一天一天充滿你的心。
+343 願希望一天一天照亮你的路。
+344 願信心一天一天陪伴你前行。
+345 願愛一天一天圍繞著你。
+346 願每一天都成為新的恩典。
+347 願每一天都比昨天更靠近健康。
+348 願每一天都比昨天更靠近平安。
+349 願每一天都比昨天更靠近幸福。
+350 願每一天都比昨天更靠近希望。
+351 今天活著，就是生命送給你的奇蹟。
+352 今天相信，就是生命送給你的力量。
+353 今天感恩，就是生命送給你的幸福。
+354 今天微笑，就是生命送給你的禮物。
+355 今天前進，就是生命送給你的勇氣。
+356 願你的心永遠保有希望。
+357 願你的眼永遠看見光明。
+358 願你的生命永遠充滿愛。
+359 願你相信，美好的事仍然會發生。
+360 願平安、希望、信心與愛，陪伴你走過每一天，直到重新迎向健康與喜樂。
+`.trim().split(/\n+/).map(line => {
+      const match = line.trim().match(/^(\d{3})\s+(.+)$/);
+      return { id: Number(match[1]), text: match[2] };
+    });
+    const osData = themes.map((name, idx) => ({
+      name: `${pad(idx + 1)} ${name}OS`,
+      text: [
+        "建立每日可依靠的希望語言與小行動。",
+        "穩定神經系統、睡眠、家人支持與醫療信任。",
+        "把信心放在可確認的事：團隊、紀錄、下一步。",
+        "允許害怕存在，同時選擇今天能做的一步。",
+        "用睡眠、營養、活動、復健與壓力管理支持恢復。",
+        "透過呼吸、節奏、光線與安全感照顧自律神經。",
+        "辨識情緒、命名需求，減少自責。",
+        "建立睡前儀式與醫療症狀回報習慣。",
+        "均衡飲食、蛋白質、水分，補充品先問醫療團隊。",
+        "依體力安全活動，避免勉強與比較。",
+        "用吐氣延長與身體掃描降低緊繃。",
+        "記錄疼痛變化，及早與醫療團隊討論。",
+        "整理問題、陪診紀錄與治療日節奏。",
+        "讓家人知道怎麼聽、怎麼問、怎麼支持。",
+        "尊重個人信念，尋找被托住的感覺。",
+        "在疾病之外，重新看見價值、關係與愛。",
+        "練習微小愉悅、連結與自我善待。",
+        "每天記下一件仍然值得感謝的事。",
+        "給自己與家人一句誠實而溫暖的祝福。",
+        "把生命品質、尊嚴、愛與盼望整合成每日系統。"
+      ][idx]
+    }));
+
+    const dailySeed = dayIndex() % 1000 + 1;
+    let dailyOffset = 0;
+    let radarChart, lineChart, barChart;
+
+    function renderHome() {
+      const id = ((dailySeed + dailyOffset - 1) % 1000) + 1;
+      const w = libraries.wisdom.items[id - 1];
+      document.getElementById("hopeLine").textContent = w.wisdom;
+      document.getElementById("dailyTask").textContent = libraries.task.items[id - 1].wisdom + " " + libraries.task.items[id - 1].plain;
+      document.getElementById("dailyReflection").textContent = libraries.reflection.items[id - 1].wisdom;
+      const daily = [
+        ["今日一句祝福", w.blessing],
+        ["今日一句英文", w.english],
+        ["今日希望教練", "先命名此刻情緒，再選一件可以完成的小行動。"],
+        ["今日身體照顧", "睡眠、營養、活動、復健與壓力管理是支持恢復的重要生活因素，不能取代癌症治療。"],
+        ["今日情緒照顧", "把擔心寫下來，分成可控制與不可控制。"],
+        ["今日家人提醒", w.family],
+        ["今日感恩", "感謝今天仍有一個可以照顧自己的機會。"],
+        ["今日反思", w.reflection]
+      ];
+      document.getElementById("dailyList").innerHTML = daily.map(([k, v]) => `<div class="daily-item"><b>${esc(k)}</b>${esc(v)}</div>`).join("");
+      const questions = [
+        "今天最值得感恩的是什麼？",
+        "今天最勇敢的一件事？",
+        "今天身體想告訴你什麼？",
+        "今天最需要休息的是什麼？",
+        "今天最需要幫助的是什麼？",
+        "今天最值得珍惜的人是誰？"
+      ];
+      document.getElementById("dailyQuestions").innerHTML = questions.map((q, i) => `<div class="daily-item"><b>陪伴問題 ${i + 1}</b>${esc(q)}</div>`).join("");
+    }
+
+    function detectEmotion(text) {
+      const found = emotionWords.find(e => e.keys.some(k => text.includes(k)));
+      return found || { name: "壓力與不確定感", need: "需要被理解、獲得資訊、建立今天可行的一步。" };
+    }
+
+    function hashText(text) {
+      let hash = 0;
+      for (let i = 0; i < text.length; i++) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+      return hash;
+    }
+
+    function analyzePain() {
+      const text = document.getElementById("painInput").value.trim() || "我很害怕，也不知道今天該怎麼辦。";
+      const emotion = detectEmotion(text);
+      const quote = libraries.golden.items[hashText(text) % libraries.golden.items.length];
+      const needMedical = /發燒|呼吸困難|胸痛|昏倒|大量出血|劇痛|意識|感染|嘔吐|脫水|自殺|想死/.test(text);
+      const blocks = [
+        ["先抱抱你", `我聽見的是：「${esc(text)}」這句話裡面有${emotion.name}，也有一個很真實的需要：${emotion.need}你不是脆弱，你是承受太多了。`],
+        ["今天的金句", `${quote.wisdom}<br><br><b>白話一點：</b>${quote.plain}<br><b>英文：</b>${quote.english}`],
+        ["安全感", `我們先不跟恐懼硬碰硬。先把今天分成三格：醫療交給醫療團隊、身體交給休息和照顧、心裡的害怕交給陪伴和說出口。你只需要先站回比較安全的位置。`],
+        ["今天一小步", `${quote.action}<br><br>再加一件很實際的事：如果這個擔心跟治療、症狀、檢查或營養有關，請把問題寫下來，下一次直接問醫師、護理師、營養師或個管師。`],
+        ["給家人", `${quote.family}<br><br>家屬不用急著把你變樂觀，先讓你知道：「我在，我願意陪你慢慢來。」這就已經很有力量。`],
+        ["注意事項", `${needMedical ? "你提到可能需要立即評估的警訊，請盡快聯絡醫療團隊或當地緊急服務。" : "若有發燒、呼吸困難、胸痛、意識改變、大量出血、劇烈疼痛、無法進食喝水、感染疑慮或想傷害自己的念頭，請立即聯絡醫療團隊或緊急服務。"} 這些金句是陪伴與健康促進，不是癌症治療，也不能取代醫師。`]
+      ];
+      document.getElementById("analysisOut").innerHTML = blocks.map(([h, b]) => `<section><h3>${h}</h3><p>${b}</p></section>`).join("");
+    }
+
+    function renderSystems() {
+      document.getElementById("osGrid").innerHTML = osData.map(os => `<div class="os-card"><strong>${esc(os.name)}</strong><small>${esc(os.text)}</small></div>`).join("");
+    }
+
+    function renderDashboard(useToday = false) {
+      const search = document.getElementById("dashboardSearch");
+      const numberInput = document.getElementById("dashboardNumber");
+      const stats = document.getElementById("dashboardStats");
+      const quoteBox = document.getElementById("dashboardQuote");
+      const list = document.getElementById("dashboardList");
+      if (!search || !numberInput || !stats || !quoteBox || !list) return;
+      numberInput.max = dashboardQuotes.length;
+      if (useToday) numberInput.value = ((dayIndex() % dashboardQuotes.length) + 1);
+      const number = Math.max(1, Math.min(dashboardQuotes.length, Number(numberInput.value) || 1));
+      const current = dashboardQuotes[number - 1];
+      quoteBox.textContent = `${pad(current.id)} ${current.text}`;
+      const query = search.value.trim();
+      const shown = query
+        ? dashboardQuotes.filter(q => `${pad(q.id)} ${q.text}`.includes(query))
+        : dashboardQuotes.slice(number - 1, number + 11);
+      stats.textContent = `Hope Dashboard 共 ${dashboardQuotes.length} 句；目前顯示 ${Math.min(shown.length, 12)} 句${query ? `，搜尋：${query}` : ""}。`;
+      list.innerHTML = shown.slice(0, 12).map(q => `
+        <article class="entry">
+          <h3><span>${pad(q.id)}</span><span>Hope</span></h3>
+          <p>${esc(q.text)}</p>
+        </article>`).join("");
+    }
+
+    function renderScores() {
+      if (!document.getElementById("scoreGrid")) return;
+      const names = ["希望", "睡眠", "能量", "情緒", "疼痛", "活動", "感恩", "支持", "幸福"];
+      const values = [7, 6, 5, 6, 4, 5, 8, 7, 6];
+      document.getElementById("scoreGrid").innerHTML = names.map((name, i) => `
+        <div class="score">
+          <label><span>${name}分數</span><output id="out${i}">${values[i]}</output></label>
+          <input type="range" min="0" max="10" value="${values[i]}" data-score="${i}" aria-label="${name}分數">
+        </div>`).join("");
+      document.querySelectorAll("[data-score]").forEach(input => input.addEventListener("input", updateCharts));
+      updateCharts();
+    }
+
+    function scoreValues() {
+      const inputs = Array.from(document.querySelectorAll("[data-score]"));
+      if (!inputs.length) return [7, 6, 5, 6, 4, 5, 8, 7, 6];
+      return inputs.map((input, i) => {
+        document.getElementById(`out${i}`).textContent = input.value;
+        return Number(input.value);
+      });
+    }
+
+    function updateCharts() {
+      const labels = ["希望", "睡眠", "能量", "情緒", "疼痛", "活動", "感恩", "支持", "幸福"];
+      const vals = scoreValues();
+      if (document.getElementById("radarChart")) drawRadar(document.getElementById("radarChart"), labels, vals);
+      renderVisuals(vals);
+    }
+
+    function renderVisuals(vals) {
+      const days = ["週一", "週二", "週三", "週四", "週五", "週六", "週日"];
+      const hope = days.map((_, i) => Math.max(0, Math.min(10, vals[0] - 2 + ((i * 2 + dailySeed) % 5))));
+      const sleep = days.map((_, i) => Math.max(0, Math.min(10, vals[1] - 1 + ((i + dailySeed) % 4))));
+      const pain = days.map((_, i) => Math.max(0, Math.min(10, vals[4] - 1 + ((i * 3) % 4))));
+      const activity = days.map((_, i) => Math.max(0, Math.min(10, vals[5] - 2 + ((i * 2) % 5))));
+      drawLine(document.getElementById("lineChart"), days, [
+        { name: "幸福曲線", values: hope, color: "#3f7d58" },
+        { name: "睡眠曲線", values: sleep, color: "#436d9a" }
+      ]);
+      drawBars(document.getElementById("barChart"), days, [
+        { name: "疼痛紀錄", values: pain, color: "rgba(189,100,113,.72)" },
+        { name: "活動曲線", values: activity, color: "rgba(192,138,44,.72)" }
+      ]);
+    }
+
+    function setupCanvas(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.max(320, Math.floor(rect.width * ratio));
+      canvas.height = Math.max(260, Math.floor(rect.height * ratio));
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      return { ctx, w: canvas.width / ratio, h: canvas.height / ratio };
+    }
+
+    function drawLegend(ctx, series, x, y) {
+      ctx.font = "13px Microsoft JhengHei, Arial";
+      series.forEach((s, i) => {
+        const xx = x + i * 96;
+        ctx.fillStyle = s.color;
+        ctx.fillRect(xx, y - 10, 14, 8);
+        ctx.fillStyle = "#40505b";
+        ctx.fillText(s.name, xx + 20, y);
+      });
+    }
+
+    function drawRadar(canvas, labels, values) {
+      const { ctx, w, h } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2 + 6, radius = Math.min(w, h) * .32;
+      ctx.strokeStyle = "#d8e2e8";
+      ctx.fillStyle = "#607080";
+      ctx.font = "13px Microsoft JhengHei, Arial";
+      for (let ring = 1; ring <= 5; ring++) {
+        ctx.beginPath();
+        labels.forEach((_, i) => {
+          const a = -Math.PI / 2 + i * Math.PI * 2 / labels.length;
+          const r = radius * ring / 5;
+          const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        });
+        ctx.closePath();
+        ctx.stroke();
+      }
+      labels.forEach((label, i) => {
+        const a = -Math.PI / 2 + i * Math.PI * 2 / labels.length;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
+        ctx.stroke();
+        const tx = cx + Math.cos(a) * (radius + 26);
+        const ty = cy + Math.sin(a) * (radius + 22);
+        ctx.textAlign = tx < cx - 8 ? "right" : tx > cx + 8 ? "left" : "center";
+        ctx.fillText(label, tx, ty);
+      });
+      ctx.beginPath();
+      values.forEach((v, i) => {
+        const a = -Math.PI / 2 + i * Math.PI * 2 / values.length;
+        const r = radius * v / 10;
+        const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = "rgba(47,125,134,.22)";
+      ctx.strokeStyle = "#2f7d86";
+      ctx.lineWidth = 2;
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function drawAxes(ctx, left, top, width, height, labels) {
+      ctx.strokeStyle = "#d8e2e8";
+      ctx.fillStyle = "#607080";
+      ctx.font = "12px Microsoft JhengHei, Arial";
+      for (let i = 0; i <= 5; i++) {
+        const y = top + height - height * i / 5;
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(left + width, y);
+        ctx.stroke();
+        ctx.fillText(String(i * 2), left - 24, y + 4);
+      }
+      labels.forEach((label, i) => {
+        const x = left + width * i / Math.max(1, labels.length - 1);
+        ctx.textAlign = "center";
+        ctx.fillText(label, x, top + height + 24);
+      });
+    }
+
+    function drawLine(canvas, labels, series) {
+      const { ctx, w, h } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+      const left = 44, top = 34, width = w - 72, height = h - 86;
+      drawLegend(ctx, series, left, 20);
+      drawAxes(ctx, left, top, width, height, labels);
+      series.forEach(s => {
+        ctx.beginPath();
+        s.values.forEach((v, i) => {
+          const x = left + width * i / Math.max(1, labels.length - 1);
+          const y = top + height - height * v / 10;
+          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        });
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.fillStyle = s.color;
+        s.values.forEach((v, i) => {
+          const x = left + width * i / Math.max(1, labels.length - 1);
+          const y = top + height - height * v / 10;
+          ctx.beginPath();
+          ctx.arc(x, y, 4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+    }
+
+    function drawBars(canvas, labels, series) {
+      const { ctx, w, h } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+      const left = 44, top = 34, width = w - 72, height = h - 86;
+      drawLegend(ctx, series, left, 20);
+      drawAxes(ctx, left, top, width, height, labels);
+      const groupW = width / labels.length;
+      const barW = Math.max(10, groupW / 4);
+      labels.forEach((label, i) => {
+        series.forEach((s, si) => {
+          const v = s.values[i];
+          const x = left + groupW * i + groupW / 2 - barW + si * (barW + 4);
+          const y = top + height - height * v / 10;
+          ctx.fillStyle = s.color;
+          ctx.fillRect(x, y, barW, top + height - y);
+        });
+      });
+    }
+
+    function renderLibrary() {
+      const type = document.getElementById("libraryType").value;
+      const query = document.getElementById("searchBox").value.trim().toLowerCase();
+      const total = libraries[type].items.length;
+      document.getElementById("entryNumber").max = total;
+      const number = Math.max(1, Math.min(total, Number(document.getElementById("entryNumber").value) || 1));
+      let items = libraries[type].items;
+      if (query) {
+        items = items.filter(item => Object.values(item).join(" ").toLowerCase().includes(query));
+      } else {
+        items = items.slice(number - 1, number + 9);
+      }
+      document.getElementById("libraryStats").textContent = `${libraries[type].label}，共${total}筆；目前顯示 ${Math.min(items.length, 10)} 筆。`;
+      document.getElementById("libraryList").innerHTML = items.slice(0, 10).map(item => `
+        <article class="entry">
+          <h3><span>${esc(item.title)}</span><span>#${item.id}</span></h3>
+          <dl>
+            <dt>一句智慧</dt><dd>${esc(item.wisdom)}</dd>
+            <dt>一句白話</dt><dd>${esc(item.plain)}</dd>
+            <dt>一句英文</dt><dd>${esc(item.english)}</dd>
+            <dt>一句祝福</dt><dd>${esc(item.blessing)}</dd>
+            <dt>一句行動</dt><dd>${esc(item.action)}</dd>
+            <dt>一句反思</dt><dd>${esc(item.reflection)}</dd>
+            <dt>鼓勵家屬</dt><dd>${esc(item.family)}</dd>
+          </dl>
+        </article>`).join("");
+    }
+
+    function init() {
+      document.getElementById("todayBadge").textContent = new Date().toLocaleDateString("zh-TW", { year: "numeric", month: "long", day: "numeric", weekday: "long" });
+      document.querySelectorAll(".tabs button").forEach(btn => btn.addEventListener("click", () => {
+        document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".tab-page").forEach(page => page.classList.add("hidden"));
+        document.getElementById(btn.dataset.tab).classList.remove("hidden");
+        if (btn.dataset.tab === "dashboard") renderDashboard();
+        if (btn.dataset.tab === "visuals") renderVisuals(scoreValues());
+      }));
+      document.getElementById("newDaily").addEventListener("click", () => { dailyOffset += 17; renderHome(); });
+      document.getElementById("analyzeBtn").addEventListener("click", analyzePain);
+      document.getElementById("exampleBtn").addEventListener("click", () => {
+        document.getElementById("painInput").value = "我害怕下次檢查結果，也擔心家人跟著我受苦。";
+        analyzePain();
+      });
+      document.getElementById("libraryType").innerHTML = Object.entries(libraries).map(([key, val]) => `<option value="${key}">${val.label}</option>`).join("");
+      ["searchBox", "libraryType", "entryNumber"].forEach(id => document.getElementById(id).addEventListener("input", renderLibrary));
+      document.getElementById("jumpBtn").addEventListener("click", renderLibrary);
+      document.getElementById("dashboardSearch").addEventListener("input", () => renderDashboard());
+      document.getElementById("dashboardNumber").addEventListener("input", () => renderDashboard());
+      document.getElementById("dashboardJump").addEventListener("click", () => renderDashboard());
+      document.getElementById("dashboardToday").addEventListener("click", () => renderDashboard(true));
+      renderHome();
+      renderSystems();
+      renderScores();
+      renderDashboard(true);
+      renderLibrary();
+      analyzePain();
+    }
+
+    init();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
